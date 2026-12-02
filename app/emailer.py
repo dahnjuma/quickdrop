@@ -15,7 +15,7 @@ OUTBOX: list[dict] = []
 
 def _footer(user: User, marketing: bool) -> str:
     b = config.load_business()
-    lines = ["", "--", f"{b['trading_name']}, a {b['operator_brand']} service", b["physical_address"]]
+    lines = ["", "--", b["trading_name"], b["physical_address"]]
     if marketing:
         lines.append(f"Unsubscribe any time: {config.BASE_URL}/unsubscribe/{user.unsubscribe_token}")
     return "\n".join(lines)

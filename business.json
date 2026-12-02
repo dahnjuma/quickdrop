@@ -1,14 +1,13 @@
 {
-  "_note": "Fill in every value in [square brackets] with your real registered details before launch. The app shows a DRAFT warning on legal pages while any value still starts with '['.",
   "trading_name": "QuickDrop",
-  "operator_brand": "LogiCore Global Freight",
-  "legal_name": "[REGISTERED LEGAL NAME OF THE OPERATING COMPANY]",
+  "operator_brand": "quickdrop",
+  "legal_name": "QuickDrop Ltd",
+  "physical_address": "moi Avenue, Nairobi, Kenya",
+  "contact_email": "jumavictor745@gmail.com",
+  "contact_phone": "+254 742665419/ +254 796769481",
+  "privacy_email": "jumavictor745@gmail.com",
   "registration_number": "[COMPANY REGISTRATION NUMBER]",
-  "tax_pin": "[KRA PIN, shown on invoices and receipts]",
-  "physical_address": "[PHYSICAL ADDRESS], Nairobi, Kenya",
-  "contact_email": "[GENERAL CONTACT EMAIL]",
-  "contact_phone": "[CONTACT PHONE NUMBER]",
-  "privacy_email": "[DATA PROTECTION CONTACT EMAIL]",
-  "odpc_registration": "[ODPC REGISTRATION NUMBER, once registered]",
+  "tax_pin": "[KRA PIN]",
+  "odpc_registration": "[ODPC REGISTRATION NUMBER, IF APPLICABLE]",
   "business_permit": "[NAIROBI CITY COUNTY BUSINESS PERMIT NUMBER]"
 }
