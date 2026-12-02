@@ -1,0 +1,59 @@
+# Production stack: PostgreSQL + app + scheduled worker + Caddy (automatic HTTPS).
+# Run from the repository root:   docker compose -f deploy/docker-compose.prod.yml --env-file .env up -d
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: quickdrop
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      POSTGRES_DB: quickdrop
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U quickdrop"]
+      interval: 10s
+      retries: 10
+
+  app:
+    image: ${APP_IMAGE:-quickdrop:latest}
+    build: ..
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    env_file: ../.env
+    environment:
+      DATABASE_URL: postgresql+psycopg://quickdrop:${DB_PASSWORD}@db:5432/quickdrop
+      AUTO_CREATE_TABLES: "false"
+      FORCE_HTTPS: "true"
+      UPLOAD_DIR: /srv/uploads
+    volumes: ["uploads:/srv/uploads"]
+    expose: ["8000"]
+
+  worker:   # expires holds, reconciles payments, sends reminders, deletes data past its retention period
+    image: ${APP_IMAGE:-quickdrop:latest}
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    env_file: ../.env
+    environment:
+      DATABASE_URL: postgresql+psycopg://quickdrop:${DB_PASSWORD}@db:5432/quickdrop
+      AUTO_CREATE_TABLES: "false"
+      UPLOAD_DIR: /srv/uploads
+    volumes: ["uploads:/srv/uploads"]
+    command: ["python", "-m", "app.housekeeping", "--loop"]
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [app]
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in .env, for example quickdrop.yourcompany.co.ke}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  pgdata:
+  uploads:
+  caddy_data:
+  caddy_config:

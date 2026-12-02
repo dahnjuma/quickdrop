@@ -1,0 +1,16 @@
+# Caddy gets and renews the HTTPS certificate automatically once DOMAIN points at this server.
+{$DOMAIN} {
+	encode gzip
+	header -Server
+
+	# Recommended: only let Safaricom's published IP ranges reach the M-Pesa callbacks.
+	# Get the current ranges from Safaricom's Daraja documentation, then uncomment and fill in:
+	# @mpesa_open path /api/mpesa/*
+	# @not_safaricom {
+	#	path /api/mpesa/*
+	#	not remote_ip <RANGE-1> <RANGE-2>
+	# }
+	# respond @not_safaricom 403
+
+	reverse_proxy app:8000
+}
