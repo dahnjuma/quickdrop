@@ -134,6 +134,13 @@ def test_images_have_alt_text():
         assert "width=" in tag and "height=" in tag
 
 
+def test_footer_uses_quickdrop_brand():
+    html = (STATIC / "index.html").read_text()
+    footer = html.split("<footer", 1)[1].split("</footer>", 1)[0]
+    assert 'src="/static/img/quickdrop-logo.png"' in footer
+    assert "LogiCore" not in footer and "A service of" not in footer
+
+
 def test_page_landmarks_and_skip_link():
     html = (STATIC / "index.html").read_text()
     assert '<html lang="en">' in html and '<main id="main"' in html and 'class="skip-link" href="#main"' in html
